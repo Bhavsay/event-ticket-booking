@@ -63,3 +63,36 @@ describe('events API', () => {
     expect((await add(1.5)).status).toBe(400);
   });
 });
+
+describe('GET /api/events/search', () => {
+  const inDays = (days) => new Date(Date.now() + days * 86400000);
+  const search = (query) => call('get', '/api/events/search', 'user').query(query);
+  const codes = async (query) => (await search(query)).body.map((e) => e.code);
+
+  beforeEach(async () => {
+    await create({ dateTime: inDays(2) });
+    await create({ code: 'CRIC1', name: 'Cricket Final', venue: 'Stadium',
+      category: 'sports', price: 1500, dateTime: inDays(10) });
+  });
+
+  it('filters by name, venue and category', async () => {
+    expect(await codes({ name: 'rock' })).toEqual(['ROCK1']);
+    expect(await codes({ venue: 'stad' })).toEqual(['CRIC1']);
+    expect(await codes({ category: 'Sports' })).toEqual(['CRIC1']);
+  });
+
+  it('filters by price and date range', async () => {
+    expect(await codes({ minPrice: 1000 })).toEqual(['CRIC1']);
+    expect(await codes({ maxPrice: 1000 })).toEqual(['ROCK1']);
+    expect(await codes({ from: inDays(5).toISOString() })).toEqual(['CRIC1']);
+    expect(await codes({ to: inDays(5).toISOString() })).toEqual(['ROCK1']);
+  });
+
+  it('treats search text literally', async () => {
+    expect(await codes({ name: '.*' })).toEqual([]);
+  });
+
+  it('rejects an invalid price', async () => {
+    expect((await search({ minPrice: 'cheap' })).status).toBe(400);
+  });
+});
