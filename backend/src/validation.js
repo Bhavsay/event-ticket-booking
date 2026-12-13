@@ -1,0 +1,1 @@
+exports.isPositiveInteger = (value) => Number.isInteger(value) && value >= 1;

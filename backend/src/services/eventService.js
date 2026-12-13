@@ -1,3 +1,4 @@
+const { isPositiveInteger } = require('../validation');
 const Event = require('../models/Event');
 const AppError = require('../errors');
 
