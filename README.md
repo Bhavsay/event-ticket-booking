@@ -170,19 +170,19 @@ The following screenshots show the main application flows. Keep the image files 
 
 ### Login and Registration
 
-![Login and registration](docs/screenshots/login.png)
+![Login and registration](frontend/public/login_Register.png)
 
 ### Events, Search, and Booking
 
-![Events and booking](docs/screenshots/events.png)
+![Events and booking](frontend/public/Event_Tickets.png)
 
 ### My Bookings
 
-![My bookings](docs/screenshots/bookings.png)
+![My bookings](frontend/public/My_Bookings.png)
 
 ### Admin Dashboard
 
-![Admin dashboard](docs/screenshots/admin.png)
+![Admin dashboard](frontend/public/Admin.png)
 
 ## Design Decisions
 
