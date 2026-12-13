@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import AuthPage from './pages/AuthPage';
 import EventsPage from './pages/EventsPage';
 import BookingsPage from './pages/BookingsPage';
+import AdminPage from './pages/AdminPage';
 
 const savedUser = () => JSON.parse(localStorage.getItem('user') || 'null');
 
@@ -30,6 +31,7 @@ export default function App() {
           <nav className="mx-auto flex max-w-5xl justify-between gap-4">
             <Link to="/" className="font-bold">Event Tickets</Link>
             <div className="flex gap-4">
+              {user.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/bookings">My Bookings</Link>
               <button onClick={logout} className="text-indigo-600">Log out</button>
             </div>
@@ -39,6 +41,7 @@ export default function App() {
           <Route path="/login" element={user ? <Navigate to="/" /> : <AuthPage onLogin={login} />} />
           <Route path="/" element={protect(<EventsPage />)} />
           <Route path="/bookings" element={protect(<BookingsPage />)} />
+          <Route path="/admin" element={user?.role === 'admin' ? <AdminPage /> : <Navigate to="/" />} />
         </Routes>
       </div>
     </BrowserRouter>
