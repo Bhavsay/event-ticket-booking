@@ -1,0 +1,81 @@
+
+> backend@1.0.0 test
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --verbose --coverage
+
+(node:23940) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/auth.test.js
+  POST /api/auth/register
+    √ returns a token and never exposes the password (116 ms)
+    √ does not let a caller choose the admin role (74 ms)
+    √ rejects a duplicate email (139 ms)
+    √ rejects missing fields (5 ms)
+  POST /api/auth/login
+    √ returns a token for valid credentials (131 ms)
+    √ rejects a wrong password (129 ms)
+
+PASS tests/bookings.test.js
+  booking
+    √ stores the booking and reduces seats (67 ms)
+    √ rejects 0 tickets without changing seats (7 ms)
+    √ rejects -1 tickets without changing seats (5 ms)
+    √ rejects 1.5 tickets without changing seats (5 ms)
+    √ rejects "2" tickets without changing seats (5 ms)
+    √ rejects 101 tickets without changing seats (7 ms)
+    √ rejects a past event (7 ms)
+    √ never oversells when requests arrive together (10 ms)
+    √ keeps the price paid and shows only my bookings (19 ms)
+  cancellation
+    √ lets only the owner cancel, once, and restores seats (23 ms)
+    √ is not allowed after the event starts (12 ms)
+
+PASS tests/events.test.js
+  events API
+    √ requires a token (38 ms)
+    √ stops normal users from creating events (19 ms)
+    √ lets an admin create an event (32 ms)
+    √ rejects a duplicate code on create and update (25 ms)
+    √ rejects a negative price (6 ms)
+    √ lists only upcoming events (17 ms)
+    √ updates and deletes an event (18 ms)
+    √ adds only a positive whole number of seats (15 ms)
+  GET /api/events/search
+    √ filters by name, venue and category (22 ms)
+    √ filters by price and date range (25 ms)
+    √ treats search text literally (12 ms)
+    √ rejects an invalid price (11 ms)
+
+PASS tests/health.test.js
+  GET /api/health
+    √ reports that the API is running (7 ms)
+
+--------------------|---------|----------|---------|---------|-------------------
+File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+--------------------|---------|----------|---------|---------|-------------------
+All files           |   97.04 |    86.84 |     100 |   98.23 |                   
+ src                |     100 |      100 |     100 |     100 |                   
+  app.js            |     100 |      100 |     100 |     100 |                   
+  errors.js         |     100 |      100 |     100 |     100 |                   
+ src/middleware     |   95.65 |    81.25 |     100 |     100 |                   
+  auth.js           |     100 |      100 |     100 |     100 |                   
+  errorHandler.js   |   88.88 |       70 |     100 |     100 | 8-10              
+ src/models         |     100 |      100 |     100 |     100 |                   
+  Booking.js        |     100 |      100 |     100 |     100 |                   
+  Event.js          |     100 |      100 |     100 |     100 |                   
+  User.js           |     100 |      100 |     100 |     100 |                   
+ src/routes         |     100 |       50 |     100 |     100 |                   
+  authRoutes.js     |     100 |       50 |     100 |     100 | 5-9               
+  bookingRoutes.js  |     100 |      100 |     100 |     100 |                   
+  eventRoutes.js    |     100 |       50 |     100 |     100 | 12-16             
+ src/services       |   95.09 |    94.23 |     100 |   96.15 |                   
+  authService.js    |      95 |    91.66 |     100 |   94.44 | 24                
+  bookingService.js |   89.47 |       90 |     100 |   93.33 | 31-32             
+  eventService.js   |     100 |      100 |     100 |     100 |                   
+ tests              |     100 |      100 |     100 |     100 |                   
+  db.js             |     100 |      100 |     100 |     100 |                   
+--------------------|---------|----------|---------|---------|-------------------
+Test Suites: 4 passed, 4 total
+Tests:       30 passed, 30 total
+Snapshots:   0 total
+Time:        5.838 s, estimated 6 s
+Ran all test suites.

@@ -1,16 +1,48 @@
-# React + Vite
+# Event Ticket Booking System
+A full-stack app to search, book and cancel event tickets, with admin event management.
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Stack:** React, Tailwind, Node.js, Express, MongoDB, JWT, Jest, Supertest
 
-Currently, two official plugins are available:
+## Run locally
+Requires Node.js and MongoDB Community Server.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Backend:
+```
+cd backend
+npm install
+# copy .env.example to .env and set JWT_SECRET
+node src/server.js
+```
+Frontend (second terminal):
+```
+cd frontend
+npm install
+npm run dev
+```
+To add sample events and make a registered user an admin, run in `backend`:
+`node scripts/seed.js your@email.com`, then log in again.
 
-## React Compiler
+## Tests
+`cd backend` then `npm test`. Results: [test-report.txt](test-report.txt)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Design decisions
+- Seats are checked and reduced in one database operation to prevent overselling.
+- Bookings store the total price paid at booking time.
+- Registration cannot assign the admin role.
 
-## Expanding the Oxlint configuration
+## Known limitations
+- An admin can delete an event that has bookings; those show as unavailable.
+- The frontend has no automated tests.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Screenshots
+![Login](docs/screenshots/login.png)
+![Events](docs/screenshots/events.png)
+![My Bookings](docs/screenshots/bookings.png)
+![Admin](docs/screenshots/admin.png)
+
+## My AI Usage
+- **Claude:** planned the modules, wrote some of the backend and frontend code and tests, and helped debug.
+- **ChatGPT:** explained the assessment documents and suggested a stack and plan.
+- **My part:** set up the project, added the code, ran the tests and app, and committed the work.
+
+**Reflection:** (write 3–4 sentences yourself: what helped, what went wrong, what you learned)
