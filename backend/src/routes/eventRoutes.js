@@ -5,6 +5,7 @@ const { authenticate, requireAdmin } = require('../middleware/auth');
 router.use(authenticate);
 
 router.get('/', async (req, res) => res.json(await events.listUpcoming()));
+router.get('/search', async (req, res) => res.json(await events.search(req.query)));
 
 router.post('/', requireAdmin, async (req, res) => {
   res.status(201).json(await events.create(req.body || {}));

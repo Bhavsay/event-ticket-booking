@@ -15,10 +15,26 @@ const found = (event) => {
 const updateById = async (id, changes) =>
   found(await Event.findByIdAndUpdate(id, changes, { returnDocument: 'after', runValidators: true }));
 
+// treat user text literally, never as a regex pattern
+const contains = (text) =>
+  new RegExp(String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+
 exports.create = (data) => Event.create(pick(data));
 exports.listUpcoming = () => Event.find({ dateTime: { $gt: new Date() } }).sort('dateTime');
 exports.update = (id, data) => updateById(id, pick(data));
 exports.remove = async (id) => found(await Event.findByIdAndDelete(id));
+
+exports.search = ({ name, venue, category, from, to, minPrice, maxPrice }) => {
+  const filter = { dateTime: { $gt: new Date() } };
+  if (name) filter.name = contains(name);
+  if (venue) filter.venue = contains(venue);
+  if (category) filter.category = String(category).toLowerCase();
+  if (from) filter.dateTime.$gte = from;
+  if (to) filter.dateTime.$lte = to;
+  if (minPrice) filter.price = { $gte: minPrice };
+  if (maxPrice) filter.price = { ...filter.price, $lte: maxPrice };
+  return Event.find(filter).sort('dateTime');
+};
 
 exports.addSeats = async (id, seats) => {
   if (!Number.isInteger(seats) || seats < 1) {

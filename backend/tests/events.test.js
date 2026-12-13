@@ -64,6 +64,7 @@ describe('events API', () => {
   });
 });
 
+
 describe('GET /api/events/search', () => {
   const inDays = (days) => new Date(Date.now() + days * 86400000);
   const search = (query) => call('get', '/api/events/search', 'user').query(query);
