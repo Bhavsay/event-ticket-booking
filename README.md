@@ -121,15 +121,22 @@ Open the local frontend URL shown by Vite. The default URL is:
 http://localhost:5173
 ```
 
-### 4. Add sample events and configure an admin user
+### 4. Create demo accounts and sample events
 
-First, register a user through the application. Then, from the `backend` directory, run the seed script with that user's registered email address:
+A new database has no accounts. With both servers running, open `http://localhost:5173`, click **Create an account** and register these two users (log out after each):
+
+| Role | Name | Email | Password |
+|---|---|---|---|
+| Admin | Test Admin | `test@example.com` | `password123` |
+| User | Test User | `user2@example.com` | `password12` |
+
+Then run this from the `backend` directory to add sample events and make the first account an admin:
 
 ```bash
-node scripts/seed.js your@email.com
+node scripts/seed.js test@example.com
 ```
 
-Log out and log in again so the updated admin role is reflected in the session. The script adds sample events and makes the specified registered user an administrator.
+Log in again as `test@example.com` to see the **Admin** page. These are demo credentials for local testing only.
 
 ## API Overview
 
