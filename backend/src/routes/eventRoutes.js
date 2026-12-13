@@ -1,5 +1,6 @@
 const router = require('express').Router();
 const events = require('../services/eventService');
+const bookings = require('../services/bookingService');
 const { authenticate, requireAdmin } = require('../middleware/auth');
 
 router.use(authenticate);
@@ -22,6 +23,10 @@ router.delete('/:id', requireAdmin, async (req, res) => {
 
 router.post('/:id/add-seats', requireAdmin, async (req, res) => {
   res.json(await events.addSeats(req.params.id, req.body?.seats));
+});
+
+router.post('/:id/book', async (req, res) => {
+  res.status(201).json(await bookings.book(req.user.sub, req.params.id, req.body?.tickets));
 });
 
 module.exports = router;
