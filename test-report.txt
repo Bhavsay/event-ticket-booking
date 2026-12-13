@@ -2,48 +2,79 @@
 > backend@1.0.0 test
 > node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --verbose --coverage
 
-(node:23940) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(node:25652) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
+PASS tests/requirements.test.js
+  access rules
+    √ requires a token for get /api/events (43 ms)
+    √ requires a token for get /api/events/search (5 ms)
+    √ requires a token for post /api/events (7 ms)
+    √ requires a token for put /api/events/6b1e7cbc328a1e0525b0454d (4 ms)
+    √ requires a token for delete /api/events/6b1e7cbc328a1e0525b0454e (4 ms)
+    √ requires a token for post /api/events/6b1e7cbc328a1e0525b0454f/book (5 ms)
+    √ requires a token for post /api/events/6b1e7cbc328a1e0525b04550/add-seats (3 ms)
+    √ requires a token for get /api/bookings/me (3 ms)
+    √ requires a token for post /api/bookings/6b1e7cbc328a1e0525b04551/cancel (4 ms)
+    √ rejects a forged token (8 ms)
+    √ rejects an expired token (4 ms)
+    √ forbids a normal user to put /api/events/6b1e7cbc328a1e0525b04552 (4 ms)
+    √ forbids a normal user to delete /api/events/6b1e7cbc328a1e0525b04553 (3 ms)
+    √ forbids a normal user to post /api/events/6b1e7cbc328a1e0525b04554/add-seats (4 ms)
+  registration and login
+    √ rejects a login for an unknown email (18 ms)
+    √ rejects a short password (4 ms)
+  event details
+    √ gives every event a unique ID and all required fields (14 ms)
+    √ rejects an event with missing fields (5 ms)
+    √ treats event codes as the same regardless of letter case (8 ms)
+    √ rejects a fractional seat count (4 ms)
+  booking edge cases
+    √ allows booking the last seats, then rejects more (20 ms)
+    √ returns 404 for an unknown event (6 ms)
+    √ rejects a request without a ticket count (7 ms)
+    √ records which user booked which event (10 ms)
+    √ returns 404 when cancelling an unknown booking (4 ms)
+
 PASS tests/auth.test.js
   POST /api/auth/register
-    √ returns a token and never exposes the password (116 ms)
-    √ does not let a caller choose the admin role (74 ms)
-    √ rejects a duplicate email (139 ms)
-    √ rejects missing fields (5 ms)
+    √ returns a token and never exposes the password (88 ms)
+    √ does not let a caller choose the admin role (62 ms)
+    √ rejects a duplicate email (125 ms)
+    √ rejects missing fields (4 ms)
   POST /api/auth/login
-    √ returns a token for valid credentials (131 ms)
-    √ rejects a wrong password (129 ms)
+    √ returns a token for valid credentials (147 ms)
+    √ rejects a wrong password (164 ms)
 
 PASS tests/bookings.test.js
   booking
-    √ stores the booking and reduces seats (67 ms)
-    √ rejects 0 tickets without changing seats (7 ms)
-    √ rejects -1 tickets without changing seats (5 ms)
+    √ stores the booking and reduces seats (55 ms)
+    √ rejects 0 tickets without changing seats (6 ms)
+    √ rejects -1 tickets without changing seats (6 ms)
     √ rejects 1.5 tickets without changing seats (5 ms)
-    √ rejects "2" tickets without changing seats (5 ms)
+    √ rejects "2" tickets without changing seats (6 ms)
     √ rejects 101 tickets without changing seats (7 ms)
     √ rejects a past event (7 ms)
-    √ never oversells when requests arrive together (10 ms)
-    √ keeps the price paid and shows only my bookings (19 ms)
+    √ never oversells when requests arrive together (13 ms)
+    √ keeps the price paid and shows only my bookings (37 ms)
   cancellation
-    √ lets only the owner cancel, once, and restores seats (23 ms)
+    √ lets only the owner cancel, once, and restores seats (30 ms)
     √ is not allowed after the event starts (12 ms)
 
 PASS tests/events.test.js
   events API
-    √ requires a token (38 ms)
-    √ stops normal users from creating events (19 ms)
-    √ lets an admin create an event (32 ms)
-    √ rejects a duplicate code on create and update (25 ms)
-    √ rejects a negative price (6 ms)
+    √ requires a token (33 ms)
+    √ stops normal users from creating events (15 ms)
+    √ lets an admin create an event (10 ms)
+    √ rejects a duplicate code on create and update (22 ms)
+    √ rejects a negative price (5 ms)
     √ lists only upcoming events (17 ms)
     √ updates and deletes an event (18 ms)
-    √ adds only a positive whole number of seats (15 ms)
+    √ adds only a positive whole number of seats (14 ms)
   GET /api/events/search
-    √ filters by name, venue and category (22 ms)
-    √ filters by price and date range (25 ms)
-    √ treats search text literally (12 ms)
-    √ rejects an invalid price (11 ms)
+    √ filters by name, venue and category (24 ms)
+    √ filters by price and date range (21 ms)
+    √ treats search text literally (11 ms)
+    √ rejects an invalid price (9 ms)
 
 PASS tests/health.test.js
   GET /api/health
@@ -52,7 +83,7 @@ PASS tests/health.test.js
 --------------------|---------|----------|---------|---------|-------------------
 File                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------------|---------|----------|---------|---------|-------------------
-All files           |   97.04 |    86.84 |     100 |   98.23 |                   
+All files           |   98.02 |    89.47 |     100 |   98.23 |                   
  src                |     100 |      100 |     100 |     100 |                   
   app.js            |     100 |      100 |     100 |     100 |                   
   errors.js         |     100 |      100 |     100 |     100 |                   
@@ -67,15 +98,15 @@ All files           |   97.04 |    86.84 |     100 |   98.23 |
   authRoutes.js     |     100 |       50 |     100 |     100 | 5-9               
   bookingRoutes.js  |     100 |      100 |     100 |     100 |                   
   eventRoutes.js    |     100 |       50 |     100 |     100 | 12-16             
- src/services       |   95.09 |    94.23 |     100 |   96.15 |                   
+ src/services       |   97.05 |    98.07 |     100 |   96.15 |                   
   authService.js    |      95 |    91.66 |     100 |   94.44 | 24                
-  bookingService.js |   89.47 |       90 |     100 |   93.33 | 31-32             
+  bookingService.js |   94.73 |      100 |     100 |   93.33 | 31-32             
   eventService.js   |     100 |      100 |     100 |     100 |                   
  tests              |     100 |      100 |     100 |     100 |                   
   db.js             |     100 |      100 |     100 |     100 |                   
 --------------------|---------|----------|---------|---------|-------------------
-Test Suites: 4 passed, 4 total
-Tests:       30 passed, 30 total
+Test Suites: 5 passed, 5 total
+Tests:       55 passed, 55 total
 Snapshots:   0 total
-Time:        5.838 s, estimated 6 s
+Time:        6.69 s, estimated 7 s
 Ran all test suites.
