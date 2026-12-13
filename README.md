@@ -220,4 +220,4 @@ For this assessment, I treated the work as an opportunity to revise and strength
 
 AI assistance helped me work more efficiently, explore solutions, and understand errors, but it also reminded me that generated code must be checked rather than accepted blindly. I learned the importance of placing code in the correct files, keeping routes in the right order, validating business rules, reviewing AI-assisted changes, and running tests before committing. Going forward, I want to keep improving my ability to design, implement, and test solutions independently while using AI responsibly as a development aid.
 
-## I believe a good developer doesn't just write code to make things work; they take ownership, question how things can be improved, and keep learning until they can build solutions that make a real difference.
+### I believe a good developer doesn't just write code to make things work; they take ownership, question how things can be improved, and keep learning until they can build solutions that make a real difference.
